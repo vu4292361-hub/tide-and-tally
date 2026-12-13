@@ -33,7 +33,10 @@ nonce, issued-at; valid 10 minutes, one submission only) and the
 prize, if won, is claimed from escrow to that same wallet.
 Muse does not sign or submit.
 
-With the transcript bundle prepared beside this directory
+The transcript bundle still has to be finalised at submission
+time (the build session's usage rows attach once its turn has
+ended; bundle dry-run on 2026-12-13 found exactly that one
+session, started after opening). With that bundle
 (`fishing-game-bundle.tar.gz`) and the pushed commit, the entry
 command from the kit directory is:
 
