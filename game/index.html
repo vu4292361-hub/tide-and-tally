@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDE &amp; TALLY — a day on the water</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage">
+    <canvas id="lake" width="960" height="640"></canvas>
+    <div id="catch-card" class="hidden" role="dialog" aria-label="Catch card">
+      <div id="catch-stamp">NEW SPECIES!</div>
+      <canvas id="catch-fish" width="340" height="150"></canvas>
+      <h2 id="catch-name">Moon Koi</h2>
+      <div id="catch-stars">★★★★★</div>
+      <p id="catch-detail">2.40 kg · 61 cm</p>
+      <p id="catch-value">worth 412 coins</p>
+      <button id="catch-ok" type="button">Into the creel (SPACE)</button>
+    </div>
+    <div id="help" class="hidden">
+      <h2>How to fish</h2>
+      <ul>
+        <li><b>Hold SPACE / mouse</b> to charge the cast, <b>release</b> to throw. Farther casts meet rarer fish.</li>
+        <li>Watch the bobber: little dips are nibbles. On the <b>!</b> press <b>SPACE / click</b> at once to hook.</li>
+        <li><b>Hold</b> to reel, <b>ease off</b> when it surges. Keep tension in the green band to tire it; max tension snaps the line, slack lets it shake free.</li>
+        <li><b>1 / 2 / 3</b> choose the spot, <b>B</b> changes bait, <b>L</b> opens the log &amp; shop, <b>M</b> mutes.</li>
+        <li>Every catch is counted in the creel. Sell at dusk, buy better gear, fill the 12-species log, and hunt the legendary <b>Moon Koi</b>.</li>
+      </ul>
+      <button id="help-close" type="button">Back to the water</button>
+    </div>
+  </section>
+
+  <aside id="tally">
+    <header>
+      <h1>🎣 TIDE &amp; TALLY</h1>
+      <p class="tagline">a day on the water, counted</p>
+    </header>
+    <div id="hud">
+      <div><span class="hud-label">Day</span><span id="hud-day">1</span></div>
+      <div><span class="hud-label">Casts left</span><span id="hud-casts">12</span></div>
+      <div><span class="hud-label">Coins</span><span id="hud-coins">0</span></div>
+      <div><span class="hud-label">Creel</span><span id="hud-creel">0 fish · 0c</span></div>
+    </div>
+    <div id="goal">
+      <div class="goal-row"><span>Season goal</span><span id="goal-text">0 / 500 coins earned</span></div>
+      <div class="goal-bar"><div id="goal-fill"></div></div>
+    </div>
+    <p id="message" aria-live="polite"></p>
+    <div id="controls">
+      <div class="control-row" id="spot-row" role="group" aria-label="Fishing spot"></div>
+      <div class="control-row">
+        <button id="bait-btn" type="button">Bait: Garden Worm (B)</button>
+        <button id="shop-btn" type="button">Log &amp; Shop (L)</button>
+      </div>
+      <div class="control-row">
+        <button id="help-btn" type="button">How to fish</button>
+        <button id="mute-btn" type="button">Sound: on (M)</button>
+        <button id="restart-btn" type="button">New season (R)</button>
+      </div>
+    </div>
+    <section id="day-tally">
+      <h3>Today's tally — the day counted</h3>
+      <ul id="creel-list"><li class="empty">No fish yet. The water is waiting.</li></ul>
+      <p id="tally-total"></p>
+    </section>
+    <section id="species-log">
+      <h3>Species log <span id="log-count"></span></h3>
+      <div id="log-grid"></div>
+    </section>
+  </aside>
+
+  <div id="shop" class="hidden" role="dialog" aria-label="Log and shop">
+    <div id="shop-panel">
+      <h2>📒 The Log &amp; the Dock Shop</h2>
+      <p id="shop-summary"></p>
+      <div id="shop-log"></div>
+      <h3>Gear — spend the day's worth</h3>
+      <div id="shop-items"></div>
+      <div class="shop-actions">
+        <button id="sell-btn" type="button">Sell the creel</button>
+        <button id="next-day-btn" type="button" class="hidden">Start tomorrow →</button>
+        <button id="shop-close" type="button">Back to fishing (L)</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
